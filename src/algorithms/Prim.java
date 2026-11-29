@@ -3,7 +3,9 @@ package algorithms;
 import graph.Edge;
 import graph.Graph;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.PriorityQueue;
 
 /**
  * Algorithme de Prim avec liste d'adjacence et file de priorité (monceau binaire).
@@ -41,6 +43,34 @@ public final class Prim {
         //   3. retirer l'arête de poids minimal ; si elle mène à un sommet déjà visité, l'ignorer ;
         //   4. sinon l'ajouter à l'arbre, visiter le nouveau sommet et ajouter ses arêtes candidates ;
         //   5. répéter jusqu'à V - 1 arêtes ; signaler clairement un graphe non connexe.
-        throw new UnsupportedOperationException("TODO : Prim.computeMST() n'est pas encore implantée.");
+        if (graph == null) {
+            throw new IllegalArgumentException("Le graphe ne peut pas être null.");
+        }
+        int n = graph.getVertexCount();
+        if (n < 2) {
+            return new ArrayList<>();
+        }
+
+        boolean[] visited = new boolean[n];
+        PriorityQueue<Edge> pq = new PriorityQueue<>();
+        List<Edge> mst = new ArrayList<>(n-1);
+
+        visited[0] = true;
+        pq.addAll(graph.getNeighbors(0));
+
+        while (!pq.isEmpty() && mst.size() < n - 1) {
+            Edge e = pq.poll();
+            int next = e.getDestination();
+            if (visited[next]) {
+                continue;
+            }
+            mst.add(e);
+            visited[next] = true;
+            pq.addAll(graph.getNeighbors(next));
+        }
+        if (mst.size() < n - 1) {
+            throw new IllegalArgumentException("Le graphe n'est pas connexe : impossible de construire un arbre couvrant minimal.");
+        }
+        return mst;
     }
 }
