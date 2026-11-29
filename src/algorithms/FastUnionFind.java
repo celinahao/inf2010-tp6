@@ -37,7 +37,19 @@ public class FastUnionFind {
     public int find(int x) {
         // TODO : implanter find avec compression de chemin.
         //   Conseil : appeler checkIndex(x) en premier.
-        throw new UnsupportedOperationException("TODO : FastUnionFind.find() n'est pas encore implantée.");
+        checkIndex(x);
+
+        int root = x;
+        while (parent[root] != root) {
+            root = parent[root];
+        }
+
+        while (parent[x] != root) {
+            int next = parent[x];
+            parent[x] = root;
+            x = next;
+        }
+        return root;
     }
 
     /**
@@ -49,7 +61,20 @@ public class FastUnionFind {
      */
     public void union(int x, int y) {
         // TODO : implanter union avec union par rang (utiliser find).
-        throw new UnsupportedOperationException("TODO : FastUnionFind.union() n'est pas encore implantée.");
+        int rootX = find(x);
+        int rootY = find(y);
+        if (rootX == rootY) {
+            return;
+        }
+
+        if (rank[rootX] < rank[rootY]) {
+            parent[rootX] = rootY;
+        } else if (rank[rootX] > rank[rootY]) {
+            parent[rootY] = rootX;
+        } else {
+            parent[rootY] = rootX;
+            rank[rootX] ++;
+        }
     }
 
     /** Retourne {@code true} si {@code x} et {@code y} sont dans le même ensemble. (Fournie.) */
