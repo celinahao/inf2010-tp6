@@ -4,6 +4,8 @@ import graph.Edge;
 import graph.Graph;
 
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * Algorithme de Kruskal avec {@link FastUnionFind}.
@@ -37,7 +39,42 @@ public final class Kruskal {
         //   2. créer un FastUnionFind sur les sommets ;
         //   3. pour chaque arête : si ses extrémités sont dans deux composantes distinctes,
         //      la retenir et fusionner les composantes ;
-        //   4. arrêter à V - 1 arêtes ; signaler clairement un graphe non connexe.
-        throw new UnsupportedOperationException("TODO : Kruskal.computeMST() n'est pas encore implantée.");
+        //   4. arrêter à V - 1 arêtes ; signaler clairement un graphe non connexe
+
+        int vertexCount = graph.getVertexCount();
+        List<Edge> treeEdges = new ArrayList<>();
+
+        if (vertexCount < 2) {
+            return treeEdges;
+        }
+
+        List<Edge> edges = new ArrayList<>(graph.getEdges());
+        Collections.sort(edges);
+
+        // Initialiser FastUnionFind
+        FastUnionFind unionFind = new FastUnionFind(n);
+
+        // Sélectionner les arêtes qui ne forment pas de cycle
+        for (Edge edge : edges) {
+            int source = edge.getSource();
+            int destination = edge.getDestination();
+
+            if (!unionFind.connected(source, destination)) {
+                treeEdges.add(edge);
+                unionFind.union(source, destination);
+            }
+
+            // Arrêter lorsque l'arbre contient V - 1 arêtes
+            if (treeEdges.size() == n - 1) {
+                break;
+            }
+        }
+
+        // Vérifier que le graphe est connexe
+        if (treeEdges.size() < n - 1) {
+            throw new IllegalArgumentException("Le graphe n'est pas connexe");
+        }
+
+        return treeEdges;
     }
 }
