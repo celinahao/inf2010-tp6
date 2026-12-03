@@ -52,7 +52,7 @@ public final class Kruskal {
         Collections.sort(edges);
 
         // Initialiser FastUnionFind
-        FastUnionFind unionFind = new FastUnionFind(n);
+        FastUnionFind unionFind = new FastUnionFind(vertexCount);
 
         // Sélectionner les arêtes qui ne forment pas de cycle
         for (Edge edge : edges) {
@@ -65,13 +65,13 @@ public final class Kruskal {
             }
 
             // Arrêter lorsque l'arbre contient V - 1 arêtes
-            if (treeEdges.size() == n - 1) {
+            if (treeEdges.size() == vertexCount - 1) {
                 break;
             }
         }
 
         // Vérifier que le graphe est connexe
-        if (treeEdges.size() < n - 1) {
+        if (treeEdges.size() < vertexCount - 1) {
             throw new IllegalArgumentException("Le graphe n'est pas connexe");
         }
 
